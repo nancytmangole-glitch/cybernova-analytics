@@ -15,16 +15,12 @@ def show_bar_chart(data, title, color="#1e90ff"):
     fig = px.bar(df, x=df.columns[0], y=df.columns[1], title=title,
                  color_discrete_sequence=[color], text=df.columns[1])
     fig.update_traces(texttemplate='%{text:.0f}', textposition='outside', textfont=dict(color='black', size=11))
-    fig.update_layout(
+   fig.update_layout(
         title=dict(text=title, font=dict(color='black', size=16)),
         plot_bgcolor='white',
         paper_bgcolor='white',
-        font=dict(color='black', size=12),
-        height=400,
-        xaxis=dict(titlefont=dict(color='black', size=12), tickfont=dict(color='black', size=11),
-                   gridcolor='#e0e0e0', title=df.columns[0]),
-        yaxis=dict(titlefont=dict(color='black', size=12), tickfont=dict(color='black', size=11),
-                   gridcolor='#e0e0e0', title=df.columns[1])
+        font=dict(color='black'),
+        margin=dict(l=40, r=40, t=60, b=40)
     )
     st.plotly_chart(fig, use_container_width=True)
 
